@@ -1,0 +1,277 @@
+/* === Base Reset === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --bg-toolbar: #fafafa;
+  --bg-hover: #e8e8e8;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --border-color: #e0e0e0;
+  --accent: #0078d4;
+  --accent-hover: #106ebe;
+  --error-bg: #fde7e9;
+  --error-text: #c42b1c;
+  --status-bg: #f0f0f0;
+  font-family: 'Segoe UI', -apple-system, sans-serif;
+}
+
+.dark {
+  --bg-primary: #1e1e2e;
+  --bg-secondary: #181825;
+  --bg-toolbar: #1e1e2e;
+  --bg-hover: #313244;
+  --text-primary: #cdd6f4;
+  --text-secondary: #a6adc8;
+  --border-color: #313244;
+  --accent: #89b4fa;
+  --accent-hover: #74c7ec;
+  --error-bg: #45243c;
+  --error-text: #f38ba8;
+  --status-bg: #181825;
+}
+
+/* === App Layout === */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* === Toolbar === */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--bg-toolbar);
+  border-bottom: 1px solid var(--border-color);
+  gap: 8px;
+  -webkit-app-region: no-drag;
+}
+
+.toolbar-group {
+  display: flex;
+  gap: 4px;
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.toolbar-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.toolbar-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.toolbar-btn.primary {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.toolbar-btn.primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-icon {
+  font-size: 12px;
+}
+
+/* === Main Content === */
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.panel-body {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+}
+
+.input-panel .panel-body {
+  overflow: hidden;
+}
+
+/* === Splitter === */
+.splitter {
+  width: 5px;
+  cursor: col-resize;
+  background: var(--border-color);
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+
+.splitter:hover {
+  background: var(--accent);
+}
+
+/* === Tree View === */
+.tree-view {
+  font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 8px 0;
+}
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  white-space: nowrap;
+  transition: background 0.1s;
+}
+
+.tree-row:hover {
+  background: var(--bg-hover);
+}
+
+.line-number {
+  display: inline-block;
+  width: 40px;
+  text-align: right;
+  margin-right: 12px;
+  color: var(--text-secondary);
+  opacity: 0.5;
+  font-size: 12px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  cursor: pointer;
+  font-size: 10px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  border-radius: 3px;
+  user-select: none;
+}
+
+.toggle:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.toggle-spacer {
+  display: inline-block;
+  width: 16px;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+.collapsed-summary {
+  opacity: 0.6;
+  font-style: italic;
+}
+
+/* === Error Display === */
+.error-display {
+  padding: 20px;
+  margin: 12px;
+  background: var(--error-bg);
+  border-radius: 8px;
+}
+
+.error-title {
+  font-weight: 600;
+  color: var(--error-text);
+  margin-bottom: 8px;
+}
+
+.error-message {
+  color: var(--error-text);
+  font-family: 'Cascadia Code', Consolas, monospace;
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+/* === Placeholder === */
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.placeholder kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--bg-secondary);
+  font-family: 'Cascadia Code', Consolas, monospace;
+  font-size: 12px;
+  margin: 0 2px;
+}
+
+/* === Status Bar === */
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--status-bg);
+  border-top: 1px solid var(--border-color);
+}
+
+.status-bar.error {
+  background: var(--error-bg);
+}
+
+.status-error {
+  color: var(--error-text);
+}
+
+.status-time {
+  opacity: 0.7;
+}

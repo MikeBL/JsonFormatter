@@ -1,0 +1,27 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.vs/
+.vs/
+*.DotSettings.user
+
+# Node
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Build output
+publish/
+src/JsonFormatter/wwwroot/
+
+# IDE
+.idea/
+*.swp
