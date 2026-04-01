@@ -16,6 +16,7 @@ export function JsonInput({ value, onChange, isDark }: JsonInputProps) {
       options={{
         minimap: { enabled: false },
         fontSize: 13,
+        mouseWheelZoom: true,
         fontFamily: "'Cascadia Code', Consolas, 'Courier New', monospace",
         lineNumbers: 'on',
         scrollBeyondLastLine: false,

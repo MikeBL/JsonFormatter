@@ -24,7 +24,7 @@ export function StatusBar({ result }: StatusBarProps) {
 
   return (
     <div className="status-bar">
-      <span>{result.nodeCount} nodes</span>
+      <span>Formatted</span>
       <span className="status-time">{result.parseTimeMs.toFixed(1)}ms</span>
     </div>
   );

@@ -110,6 +110,7 @@
 .panel {
   display: flex;
   flex-direction: column;
+  flex: 1;
   overflow: hidden;
 }
 
@@ -130,127 +131,8 @@
   position: relative;
 }
 
-.input-panel .panel-body {
+.panel-body {
   overflow: hidden;
-}
-
-/* === Splitter === */
-.splitter {
-  width: 5px;
-  cursor: col-resize;
-  background: var(--border-color);
-  transition: background 0.15s;
-  flex-shrink: 0;
-}
-
-.splitter:hover {
-  background: var(--accent);
-}
-
-/* === Tree View === */
-.tree-view {
-  font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
-  font-size: 13px;
-  line-height: 1.6;
-  padding: 8px 0;
-}
-
-.tree-row {
-  display: flex;
-  align-items: center;
-  padding: 0 12px;
-  white-space: nowrap;
-  transition: background 0.1s;
-}
-
-.tree-row:hover {
-  background: var(--bg-hover);
-}
-
-.line-number {
-  display: inline-block;
-  width: 40px;
-  text-align: right;
-  margin-right: 12px;
-  color: var(--text-secondary);
-  opacity: 0.5;
-  font-size: 12px;
-  flex-shrink: 0;
-  user-select: none;
-}
-
-.toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  margin-right: 4px;
-  cursor: pointer;
-  font-size: 10px;
-  color: var(--text-secondary);
-  flex-shrink: 0;
-  border-radius: 3px;
-  user-select: none;
-}
-
-.toggle:hover {
-  background: var(--bg-hover);
-  color: var(--text-primary);
-}
-
-.toggle-spacer {
-  display: inline-block;
-  width: 16px;
-  margin-right: 4px;
-  flex-shrink: 0;
-}
-
-.collapsed-summary {
-  opacity: 0.6;
-  font-style: italic;
-}
-
-/* === Error Display === */
-.error-display {
-  padding: 20px;
-  margin: 12px;
-  background: var(--error-bg);
-  border-radius: 8px;
-}
-
-.error-title {
-  font-weight: 600;
-  color: var(--error-text);
-  margin-bottom: 8px;
-}
-
-.error-message {
-  color: var(--error-text);
-  font-family: 'Cascadia Code', Consolas, monospace;
-  font-size: 13px;
-  white-space: pre-wrap;
-}
-
-/* === Placeholder === */
-.placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  color: var(--text-secondary);
-  font-size: 14px;
-}
-
-.placeholder kbd {
-  display: inline-block;
-  padding: 2px 6px;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  background: var(--bg-secondary);
-  font-family: 'Cascadia Code', Consolas, monospace;
-  font-size: 12px;
-  margin: 0 2px;
 }
 
 /* === Status Bar === */
